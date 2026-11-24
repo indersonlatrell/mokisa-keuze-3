@@ -318,6 +318,23 @@ input[type=date]{color-scheme:dark}
 /* Modal */
 #bmodal{position:fixed;inset:0;z-index:1600;display:none;align-items:center;justify-content:center;padding:1.25rem;background:rgba(5,3,2,.86);backdrop-filter:blur(10px);}
 #bmodal.on{display:flex!important;}
+.srefidensi-promo{position:fixed;inset:0;z-index:1700;display:none;align-items:center;justify-content:center;padding:1.25rem;background:rgba(25,13,8,.68);backdrop-filter:blur(9px);}
+.srefidensi-promo.on{display:flex;}
+.srefidensi-promo-card{position:relative;width:min(900px,100%);max-height:calc(100dvh - 2.5rem);overflow:auto;display:grid;grid-template-columns:1fr .9fr;background:#fff8ed;border:1px solid rgba(154,106,45,.45);box-shadow:0 28px 90px rgba(30,16,9,.45);}
+.srefidensi-promo-copy{padding:3rem;display:flex;flex-direction:column;justify-content:center;}
+.srefidensi-promo-kicker{font-size:.65rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+.srefidensi-promo-title{font-family:'Tropical Brush',serif;font-size:clamp(3.6rem,7vw,6.3rem);font-weight:400;line-height:.85;color:var(--text);margin-bottom:1.2rem;}
+.srefidensi-promo-title strong{display:block;font-family:var(--font-display,serif);font-size:.33em;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-top:.8rem;}
+.srefidensi-promo-copy p{max-width:30rem;font-size:1rem;line-height:1.75;color:var(--muted);}
+.srefidensi-promo-price{margin:1.6rem 0 1.75rem;font-family:var(--font-display,serif);font-size:clamp(2.6rem,5vw,4rem);line-height:1;color:var(--text);}
+.srefidensi-promo-price span{font-family:var(--font-body,sans-serif);font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-right:.65rem;vertical-align:middle;}
+.srefidensi-promo-valid{font-size:.78rem!important;font-weight:500;color:var(--gold)!important;letter-spacing:.04em;}
+.srefidensi-promo-cta{align-self:flex-start;margin-top:1.4rem;padding:.9rem 1.35rem;border:0;background:var(--gold);color:#fff8ed;font:600 .69rem var(--font-body,sans-serif);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;}
+.srefidensi-promo-art{min-height:100%;width:100%;object-fit:cover;object-position:center;display:block;}
+.srefidensi-promo-close{position:absolute;top:.8rem;right:.8rem;z-index:1;width:2.5rem;height:2.5rem;border:1px solid rgba(255,248,237,.7);border-radius:50%;background:rgba(42,26,10,.76);color:#fff8ed;font-size:1.35rem;line-height:1;cursor:pointer;}
+.promo-badge{display:inline-block;margin-left:.5rem;padding:.2rem .45rem;border:1px solid currentColor;font-size:.54rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);vertical-align:middle;}
+.pkg-row.srefidensi-row{border-color:rgba(154,106,45,.52);background:rgba(154,106,45,.08);}
+@media(max-width:700px){.srefidensi-promo{padding:.75rem;align-items:flex-start;overflow:auto;}.srefidensi-promo-card{display:block;margin:.75rem 0;max-height:none;}.srefidensi-promo-art{height:auto;max-height:48vh;object-fit:cover;object-position:center;}.srefidensi-promo-copy{padding:2rem 1.35rem 2.25rem;}.srefidensi-promo-title{font-size:4rem;}.srefidensi-promo-cta{width:100%;text-align:center;}}
 .booking-card{width:min(760px,100%);max-height:92vh;overflow:auto;background:#2a1508;border:1px solid rgba(184,147,90,.34);box-shadow:0 35px 95px rgba(0,0,0,.62);padding:2.2rem;position:relative;}
 .booking-close{position:absolute;top:1rem;right:1rem;width:38px;height:38px;border:1px solid rgba(184,147,90,.35);background:transparent;color:var(--gold);font-size:1.5rem;cursor:pointer;}
 .booking-title{font-size:2.4rem;line-height:1;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.9rem;}
@@ -1017,6 +1034,22 @@ footer img[alt="Mokisa"]{
   </div>
 </nav>
 
+<!-- SREFIDENSI PROMO -->
+<div id="srefidensiPromo" class="srefidensi-promo" aria-hidden="true">
+  <div class="srefidensi-promo-card" role="dialog" aria-modal="true" aria-labelledby="srefidensiPromoTitle">
+    <button class="srefidensi-promo-close" type="button" onclick="closeSrefidensiPromo()" aria-label="Sluit Srefidensi deal">×</button>
+    <div class="srefidensi-promo-copy">
+      <p class="srefidensi-promo-kicker">Srefidensi deal</p>
+      <h2 id="srefidensiPromoTitle" class="srefidensi-promo-title">Podoscrub, Sweti<br>&amp; Relax<strong>Uw land is al vrij, nu uw lichaam nog!</strong></h2>
+      <p>Een complete Mokisa wellnessbeleving om te scrubben, zweten en ontspannen.</p>
+      <div class="srefidensi-promo-price"><span>Nu voor</span>SRD 2.000,-</div>
+      <p class="srefidensi-promo-valid">Actie geldig van 24 november t/m zaterdag 5 december.</p>
+      <button class="srefidensi-promo-cta" type="button" onclick="closeSrefidensiPromo(); openBM();">Maak een afspraak</button>
+    </div>
+    <img class="srefidensi-promo-art" src="images/srefidensi-podoscrub-sweti-relax.jpg" alt="Srefidensi deal voor Podoscrub, Sweti en Relax bij Mokisa Wellness">
+  </div>
+</div>
+
 <!-- HERO -->
 <section id="home" style="padding:0;background-image:url('./images/photo1.jpg');background-size:cover;background-position:center center;background-repeat:no-repeat;">
   <div class="hero-overlay"></div>
@@ -1239,7 +1272,7 @@ footer img[alt="Mokisa"]{
             <div class="pkg-row"><div class="pkg-row-name">Podosiri Scrub &amp; Sweti</div><div class="pkg-row-price">SRD 1,595</div></div>
             <div class="pkg-row"><div class="pkg-row-name">Podosiri Scrub &amp; Dampu</div><div class="pkg-row-price">SRD 1,695</div></div>
             <div class="pkg-row"><div class="pkg-row-name">Podosiri Scrub &amp; Relax</div><div class="pkg-row-price">SRD 1,645</div></div>
-            <div class="pkg-row"><div class="pkg-row-name">Podosiri Scrub, Sweti &amp; Relax</div><div class="pkg-row-price">SRD 2,285</div></div>
+            <div class="pkg-row srefidensi-row"><div class="pkg-row-name">Podosiri Scrub, Sweti &amp; Relax <span class="promo-badge">Srefidensi deal</span></div><div class="pkg-row-price">SRD 2,000</div></div>
             <div class="pkg-row"><div class="pkg-row-name">Podosiri Scrub &amp; Deep Tissue</div><div class="pkg-row-price">SRD 1,695</div></div>
           </div>
           <div class="pkg-footer"><p class="pkg-note">*inclusief 10% BTW</p><button class="btn-sm" onclick="openBM()">Maak een afspraak</button></div>
@@ -1447,7 +1480,7 @@ footer img[alt="Mokisa"]{
               <option>Podosiri Scrub &amp; Sweti — SRD 1,595</option>
               <option>Podosiri Scrub &amp; Dampu — SRD 1,695</option>
               <option>Podosiri Scrub &amp; Relax — SRD 1,645</option>
-              <option>Podosiri Scrub, Sweti &amp; Relax — SRD 2,285</option>
+              <option>Srefidensi deal: Podosiri Scrub, Sweti &amp; Relax — SRD 2,000</option>
               <option>Podosiri Scrub &amp; Deep Tissue — SRD 1,695</option>
             </optgroup>
             <optgroup label="Sweti combinaties">
@@ -1531,7 +1564,7 @@ footer img[alt="Mokisa"]{
                 <option>Podosiri Scrub &amp; Sweti — SRD 1,595</option>
                 <option>Podosiri Scrub &amp; Dampu — SRD 1,695</option>
                 <option>Podosiri Scrub &amp; Relax — SRD 1,645</option>
-              <option>Podosiri Scrub, Sweti &amp; Relax — SRD 2,285</option>
+              <option>Srefidensi deal: Podosiri Scrub, Sweti &amp; Relax — SRD 2,000</option>
                 <option>Podosiri Scrub &amp; Deep Tissue — SRD 1,695</option>
               </optgroup>
             <optgroup label="Sweti combinaties">
@@ -1632,6 +1665,26 @@ window.closeBM = function(){
   var modal = document.getElementById('bmodal');
   if(modal){ modal.classList.remove('on'); modal.style.display = 'none'; document.body.style.overflow = ''; }
 };
+
+window.openSrefidensiPromo = function(){
+  var promo = document.getElementById('srefidensiPromo');
+  if(promo){ promo.classList.add('on'); promo.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden'; }
+};
+
+window.closeSrefidensiPromo = function(){
+  var promo = document.getElementById('srefidensiPromo');
+  if(promo){ promo.classList.remove('on'); promo.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; sessionStorage.setItem('mokisaSrefidensiPromoClosed','true'); }
+};
+
+window.addEventListener('load', function(){
+  if(sessionStorage.getItem('mokisaSrefidensiPromoClosed') !== 'true'){
+    window.setTimeout(window.openSrefidensiPromo, 700);
+  }
+});
+
+document.addEventListener('keydown', function(event){
+  if(event.key === 'Escape') window.closeSrefidensiPromo();
+});
 
 window.sendWA = function(event){
   if(event) event.preventDefault();
