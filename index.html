@@ -986,6 +986,18 @@ footer img[alt="Mokisa"]{
 .treatment-picker .picker-option[aria-pressed="true"]{background:#e9d7bd;}
 .treatment-picker button:focus-visible{outline:2px solid #77532e;outline-offset:-3px;}
 @media(max-width:760px){.pkg-row-name{font-size:14px!important;line-height:1.4!important;}}
+/* Kerstactie giftcards */
+.giftcard-promo{position:fixed;inset:0;margin:auto;padding:0;width:min(29rem,calc(100% - 1.5rem));max-width:none;max-height:calc(100dvh - 1.5rem);overflow:auto;background:#130b08;color:#fff8ed;border:1px solid rgba(245,237,216,.3);box-shadow:0 28px 90px rgba(30,16,9,.55);}
+.giftcard-promo::backdrop{background:rgba(25,13,8,.68);backdrop-filter:blur(9px);}
+body:has(.giftcard-promo[open]){overflow:hidden;}
+.giftcard-promo-art{display:block;width:100%;height:auto;max-height:calc(100dvh - 10rem);object-fit:contain;object-position:center;background:#130b08;}
+.giftcard-promo-close{position:absolute;top:.65rem;right:.65rem;z-index:1;display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:1px solid rgba(255,248,237,.7);border-radius:50%;background:rgba(42,26,10,.9);color:#fff8ed;font:400 1.5rem/1 var(--font-body,sans-serif);cursor:pointer;}
+.giftcard-promo-details{padding:.8rem 1rem 1rem;text-align:center;}
+.giftcard-promo-details p{margin:0 0 .7rem;color:#fff8ed;font:500 .95rem/1.45 var(--font-body,sans-serif);}
+.giftcard-promo-cta{display:flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem .6rem;border:1px solid rgba(245,237,216,.55);background:#83541f;color:#fff8ed;text-decoration:none;font:600 .75rem/1.35 var(--font-body,sans-serif);letter-spacing:.1em;text-transform:uppercase;}
+.giftcard-promo-cta:hover{background:#724617;}
+.giftcard-promo :focus-visible{outline:2px solid #fff8ed;outline-offset:-4px;}
+@media(max-height:420px){.giftcard-promo-art{max-height:none;}}
 </style>
 </head>
 <body>
@@ -1378,6 +1390,16 @@ footer img[alt="Mokisa"]{
     <span class="foot-copy">All prices incl. 10% BTW · Paramaribo, Suriname</span>
   </div>
 </footer>
+
+<!-- CHRISTMAS GIFTCARD POPUP -->
+<dialog id="giftcardPromo" class="giftcard-promo" aria-label="Mokisa Wellness Giftcard" aria-describedby="giftcardPromoDeadline">
+  <button class="giftcard-promo-close" type="button" autofocus aria-label="Sluit de giftcardactie">×</button>
+  <img class="giftcard-promo-art" src="images/mokisa-kerst-giftcard-2026.jpg" width="1309" height="1600" alt="Geef deze kerst een Mokisa Wellness Giftcard.">
+  <div class="giftcard-promo-details">
+    <p id="giftcardPromoDeadline" data-nl="We zijn t/m 23 december open voor de aanschaf van giftcards." data-en="We’re open through December 23 for giftcard purchases.">We zijn t/m 23 december open voor de aanschaf van giftcards.</p>
+    <a id="giftcardPromoLink" class="giftcard-promo-cta" href="https://wa.me/5978712055?text=Hallo%20Mokisa%2C%20ik%20wil%20graag%20een%20Wellness%20Giftcard%20kopen." target="_blank" rel="noopener" data-nl="Giftcard aanvragen via WhatsApp" data-en="Request a giftcard on WhatsApp">Giftcard aanvragen via WhatsApp</a>
+  </div>
+</dialog>
 
 <!-- BOOKING MODAL -->
 <div id="bmodal" class="booking-modal">
@@ -1975,5 +1997,42 @@ document.addEventListener('DOMContentLoaded', function(){
   });
 })();
 </script>
+<script>
+(function(){
+  var dialog = document.getElementById('giftcardPromo');
+  var dismissedKey = 'mokisaGiftcardDecember2026Dismissed';
+  // December 23 is inclusive in Paramaribo, regardless of a visitor's time zone.
+  var endsAt = Date.parse('2026-12-24T00:00:00-03:00');
+  if(!dialog || typeof dialog.showModal !== 'function' || Date.now() >= endsAt) return;
+  var close = dialog.querySelector('.giftcard-promo-close');
+  var link = document.getElementById('giftcardPromoLink');
+  var art = dialog.querySelector('.giftcard-promo-art');
+  var expiryTimer;
+  try { if(sessionStorage.getItem(dismissedKey) === 'true') return; } catch(error) {}
+  close.addEventListener('click', function(){ dialog.close(); });
+  link.addEventListener('click', function(){ dialog.close(); });
+  dialog.addEventListener('close', function(){
+    window.clearTimeout(expiryTimer);
+    try { sessionStorage.setItem(dismissedKey, 'true'); } catch(error) {}
+  });
+  dialog.addEventListener('click', function(event){
+    if(event.target !== dialog) return;
+    var bounds = dialog.getBoundingClientRect();
+    if(event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
+  window.setTimeout(function(){
+    var booking = document.getElementById('bmodal');
+    if(Date.now() >= endsAt || (booking && booking.classList.contains('on'))) return;
+    if(document.documentElement.lang === 'en'){
+      close.setAttribute('aria-label', 'Close the giftcard promotion');
+      art.alt = 'Give a Mokisa Wellness Giftcard this Christmas.';
+      link.href = 'https://wa.me/5978712055?text=' + encodeURIComponent('Hello Mokisa, I would like to buy a Wellness Giftcard.');
+    }
+    dialog.showModal();
+    expiryTimer = window.setTimeout(function(){ if(dialog.open) dialog.close(); }, endsAt - Date.now());
+  }, 700);
+})();
+</script>
+
 </body>
 </html>
